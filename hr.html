@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инвестиционная презентация | CULTFORM</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --surface-alt: #f1f3f6;
+            --text: #1a1d28;
+            --text-secondary: #4a4f5c;
+            --accent: #4f6ef7;
+            --accent-light: #eef1fe;
+            --accent-dark: #3b54d4;
+            --gold: #c8943e;
+            --gold-light: #fdf6e8;
+            --danger: #e05560;
+            --danger-light: #fef0f1;
+            --success: #2ea879;
+            --success-light: #edf8f3;
+            --border: #e2e5ec;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.10);
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark {
+            --bg: #111418;
+            --surface: #1a1e26;
+            --surface-alt: #21262f;
+            --text: #e8eaef;
+            --text-secondary: #a3a9b7;
+            --accent: #6b82ff;
+            --accent-light: #1b2140;
+            --accent-dark: #8899ff;
+            --gold: #d4a84b;
+            --gold-light: #2a2215;
+            --danger: #e87880;
+            --danger-light: #2a181b;
+            --success: #40bf80;
+            --success-light: #182820;
+            --border: #2a3040;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.20);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.30);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.40);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        /* ── NAV ─────────────────────────────── */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            flex-wrap: wrap;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            transition: background var(--transition), border var(--transition);
+        }
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 7px 13px;
+            border-radius: 20px;
+            white-space: nowrap;
+            transition: all var(--transition);
+            letter-spacing: 0.01em;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            color: var(--text);
+        }
+        .btn-icon:hover {
+            background: var(--surface-alt);
+            border-color: var(--accent);
+        }
+        .lang-switch {
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .lang-switch:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ── LAYOUT ─────────────────────────── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px 60px;
+        }
+        .section {
+            margin: 50px 0 20px;
+            scroll-margin-top: 80px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+        .section-icon.clients {
+            background: #eef4ff;
+            color: #4f6ef7;
+        }
+        .section-icon.product {
+            background: #fef3e4;
+            color: #c8943e;
+        }
+        .section-icon.sales {
+            background: #e8f7f0;
+            color: #2ea879;
+        }
+        .section-icon.company {
+            background: #f5e6fc;
+            color: #7c3aed;
+        }
+        .section-icon.profit {
+            background: #fde8ec;
+            color: #e05560;
+        }
+        .section-icon.plan {
+            background: #e0f0ff;
+            color: #0b7bc0;
+        }
+        .section-icon.risks {
+            background: #fff3e0;
+            color: #e67e22;
+        }
+        .section-icon.bg {
+            background: #e6f5f2;
+            color: #0d9488;
+        }
+        .dark .section-icon.clients {
+            background: #1b2545;
+        }
+        .dark .section-icon.product {
+            background: #2a2215;
+        }
+        .dark .section-icon.sales {
+            background: #182820;
+        }
+        .dark .section-icon.company {
+            background: #1f1630;
+        }
+        .dark .section-icon.profit {
+            background: #2a181b;
+        }
+        .dark .section-icon.plan {
+            background: #152535;
+        }
+        .dark .section-icon.risks {
+            background: #2a1f10;
+        }
+        .dark .section-icon.bg {
+            background: #162824;
+        }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+
+        /* ── CARDS ──────────────────────────── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow);
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .card p,
+        .card li {
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .card-grid.cols-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .card-grid.cols-4 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        /* ── STAT CARD ──────────────────────── */
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .stat-card .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+        .stat-card .stat-label {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ── TABLES ─────────────────────────── */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 600px;
+        }
+        table th,
+        table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        table th {
+            background: var(--surface-alt);
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+        table td {
+            color: var(--text-secondary);
+        }
+        table tbody tr:hover td {
+            background: var(--surface-alt);
+        }
+        .highlight-row td {
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+        .dark .highlight-row td {
+            background: #1b2545;
+        }
+
+        /* ── BADGES ─────────────────────────── */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .badge-green {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .badge-red {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+        .badge-gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .badge-accent {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ── CHARTS ─────────────────────────── */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin: 10px 0;
+        }
+        .chart-container canvas {
+            width: 100% !important;
+            max-height: 480px;
+        }
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .chart-row {
+                grid-template-columns: 1fr;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-grid.cols-3,
+            .card-grid.cols-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .card-grid.cols-3,
+            .card-grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            .nav-links a {
+                font-size: 0.8rem;
+                padding: 5px 9px;
+            }
+        }
+
+        /* ── TIMELINE ───────────────────────── */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            margin: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--border);
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding-left: 18px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--surface);
+            box-shadow: 0 0 0 3px var(--accent-light);
+            z-index: 2;
+        }
+        .timeline-item h4 {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .timeline-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* ── RISK MATRIX ────────────────────── */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .risk-card {
+            border-left: 4px solid var(--accent);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left-width: 4px;
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            transition: all var(--transition);
+        }
+        .risk-card.danger {
+            border-left-color: var(--danger);
+        }
+        .risk-card.warning {
+            border-left-color: #e67e22;
+        }
+        .risk-card h4 {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .risk-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        .risk-card .risk-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+
+        /* ── HERO ───────────────────────────── */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 30px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.85rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .hero .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+        .hero-metrics {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .hero-metric {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 22px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            min-width: 110px;
+        }
+        .hero-metric .val {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .hero-metric .lbl {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ── FOOTER ─────────────────────────── */
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        /* ── TOGGLE DETAILS ─────────────────── */
+        .toggle-btn {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--accent);
+            background: none;
+            border: none;
+            padding: 6px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .toggle-btn:hover {
+            color: var(--accent-dark);
+        }
+        .toggle-content {
+            display: none;
+            margin-top: 10px;
+        }
+        .toggle-content.open {
+            display: block;
+        }
+
+        /* ── ANIMATIONS ─────────────────────── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* ── PRINT ──────────────────────────── */
+        @media print {
+            .nav {
+                position: static;
+            }
+            .card {
+                break-inside: avoid;
+            }
+        }
+
+        /* ── TOOLTIP ────────────────────────── */
+        [data-tooltip] {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-secondary);
+        }
+        [data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text);
+            color: var(--bg);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* ── NEW CALCULATOR V2 STYLES (scoped) ────────────────── */
+        .calculator-v2 {
+            padding: 2rem 1.8rem;
+            background: var(--surface);
+            border-radius: var(--radius);
+            transition: background var(--transition), color var(--transition);
+        }
+        .calculator-v2 .calc-title {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .calc-input-row {
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 1.2rem;
+        }
+        .calc-input-group {
+            flex: 1;
+            min-width: 240px;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .calc-custom-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .calc-custom-number input {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+            color: var(--text);
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: monospace;
+            transition: border var(--transition), background var(--transition), color var(--transition);
+        }
+        .calc-custom-number input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .calc-spin-btn {
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--accent);
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .calc-spin-btn:hover {
+            background-color: var(--accent-dark);
+            transform: scale(0.96);
+        }
+        .calc-checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .calc-checkbox-group input {
+            width: auto;
+            transform: scale(1.2);
+            accent-color: var(--accent);
+        }
+        .calc-checkbox-group label {
+            margin: 0;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .calc-results-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 1rem;
+        }
+        .calc-result-column {
+            padding: 18px;
+            border-radius: 12px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            transition: background var(--transition), border var(--transition);
+        }
+        .calc-result-column.calc-accent {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            opacity: 0.85;
+        }
+        .dark .calc-result-column.calc-accent {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            opacity: 0.7;
+        }
+        .calc-result-column h3 {
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            font-weight: 600;
+        }
+        .calc-result-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        .calc-result-item span:last-child {
+            font-weight: bold;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .calc-total-box {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px dashed var(--border);
+        }
+        .calc-total-label {
+            color: var(--success) !important;
+            font-weight: bold !important;
+            font-size: 1.15rem !important;
+        }
+        @media (max-width: 768px) {
+            .calc-results-container {
+                grid-template-columns: 1fr;
+            }
+            .calc-spin-btn {
+                width: 56px;
+                height: 56px;
+                font-size: 30px;
+            }
+            .calc-custom-number input {
+                font-size: 20px;
+                padding: 16px;
+            }
+            .calculator-v2 {
+                padding: 1.2rem 1rem;
+            }
+        }
+        .calc-input-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calc-error {
+            color: red;
+            font-size: 12px;
+            margin-top: 4px;
+            min-height: 14px;
+        }
+
+        .calc-input-error {
+            border: 1px solid red;
+        }
+
+        .compound-interest-warning {
+            color: rgb(224, 176, 15);
+            font-size: 12px;
+            margin-top: 4px;
+            min-height: 14px;
+        }
+
+        /* Chrome, Safari, Edge, Opera */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Firefox */
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ NAV ═══════════════ -->
+    <nav class="nav" id="topNav">
+        <div class="nav-links" id="navLinks">
+            <a href="#clients">Клиенты</a>
+            <a href="#product">Продукт</a>
+            <a href="#sales">Продажи</a>
+            <a href="#company">Компания</a>
+            <a href="#profit">Прибыльность</a>
+            <a href="#plan">План</a>
+            <a href="#risks">Риски</a>
+            <a href="#background">Бэкграунд</a>
+            <a href="#calculator">Калькулятор</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-icon" id="themeToggle" title="Тёмный / Светлый режим">🌓</button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ HERO (UPDATED WITH METRICS) ═══════════════ -->
+    <header class="hero animate-in">
+        <h1>CULTFORM</h1>
+        <p class="hero-tagline">Производство авторских 3D-фигурок с быстрой окупаемостью и гибкой моделью масштабирования.</p>
+        
+        <p class="hero-tagline">Для HR</p>
+
+        <div class="hero-metrics">
+            <div class="hero-metric">
+                <div class="val">0.5%</div>
+                <div class="lbl">от объемов сделок</div>
+                <div class="sub-lbl">📦 Стартовые выплаты</div>
+            </div>
+            <div class="hero-metric">
+                <div class="val">0.5%</div>
+                <div class="lbl">от объемов сделок</div>
+                <div class="sub-lbl">📈 Ежемесячные выплаты</div>
+            </div>
+        </div>
+        <p style="font-size:0.95rem; margin-top: 20px; color: var(--text-secondary);"><span class="badge badge-green">Экономика проекта уже подтверждена</span></p>
+    </header>
+
+    <div class="container">
+        <!-- ════════════ 1. JOB DESCRIPTION ════════════ -->
+        <section class="section" id="jobDescription">
+            <div class="section-header">
+                <div class="section-icon clients">👥</div>
+                <div>
+                    <div class="section-title">Описание</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>
+                    Предложение для человека, который сможет собрать и организовать команду специалистов по поиску профессионалов в сфере коммуникаций.
+                </h3>
+                <p>Как строится работа:</p>
+                <p>HR-специалист подбирает хэдхантеров. Каждый хэдхантер занимается поиском и наймом бизнес-девелоперов. Бизнес-девелоперы привлекают инвесторов. При этом хэдхантеры сопровождают их работу и постоянно находят новых специалистов.</p>
+                <p>Главная задача HR — сформировать сильную команду хэдхантеров, обучать их, поддерживать и мотивировать.</p>
+                <h3>🎯 Вознаграждение HR:</h3>
+                <ul>
+                    <li>единоразово 0,5% от общего объема сделок, заключенных бизнес-девелоперами;</li>
+                    <li>0,5% ежемесячно.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ════════════ 9. CALCULATOR SECTION ════════════ -->
+        <section class="section" id="calculator">
+            <div class="section-header">
+                <div class="section-icon bg">🧮</div>
+                <div>
+                    <div class="section-title">Калькулятор доходности</div>
+                </div>
+            </div>
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="calculator-v2">
+                    <div class="calc-input-row">
+                        <!-- Привлечено -->
+                        <div class="calc-input-group">
+                            <label>Привлечено ($)</label>
+                            <div class="calc-custom-number">
+                                <button class="calc-spin-btn" onclick="changePrincipal(-500)">−</button>
+
+                                <div class="calc-input-wrapper">
+                                    <input type="number" id="principal" value="1000">
+                                    <div class="calc-error" id="principalError"></div>
+                                </div>
+
+                                <button class="calc-spin-btn" onclick="changePrincipal(500)">+</button>
+                            </div>
+                        </div>
+                        <!-- Кол-во человек -->
+                        <div class="calc-input-group">
+                            <label>Кол-во человек</label>
+                            <div class="calc-custom-number">
+                                <button class="calc-spin-btn" onclick="changePeople(-1)">−</button>
+
+                                <div class="calc-input-wrapper">
+                                    <input type="number" id="peopleCount" value="1">
+                                    <div class="calc-error" id="peopleError"></div>
+                                </div>
+
+                                <button class="calc-spin-btn" onclick="changePeople(1)">+</button>
+                            </div>
+                        </div>
+                        <!-- Срок -->
+                        <div class="calc-input-group">
+                            <label>Срок (мес.)</label>
+                            <div class="calc-custom-number">
+                                <button class="calc-spin-btn" onclick="changeMonths(-1)">−</button>
+
+                                <div class="calc-input-wrapper">
+                                    <input type="number" id="months" value="12">
+                                    <div class="calc-error" id="monthsError"></div>
+                                </div>
+
+                                <button class="calc-spin-btn" onclick="changeMonths(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сложный процент -->
+                    <div class="calc-checkbox-group">
+                        <input type="checkbox" id="compoundInterest">
+                        <label for="compoundInterest">Сложный процент (каждые 12 месяцев реинвестирование)</label>
+                        <div class="compound-interest-warning" id="compoundInterestWarning"></div>
+                    </div>
+
+                    <!-- Результаты: две колонки -->
+                    <div class="calc-results-container">
+                        <!-- Агент -->
+                        <div class="calc-result-column calc-accent">
+                            <h3>Выплаты HR</h3>
+                            <div class="calc-result-item">
+                                <span>В месяц:</span>
+                                <span id="mVal2"></span>
+                            </div>
+                            <div class="calc-result-item">
+                                <span>Всего выплат:</span>
+                                <span id="tg2"></span>
+                            </div>
+                            <div class="calc-result-item calc-total-box">
+                                <span>Чистая прибыль:</span>
+                                <span id="ft2" class="calc-total-label"></span>
+                            </div>
+                        </div>
+                        <!-- Вкладчик -->
+                        <div class="calc-result-column">
+                            <h3>Выплаты по вкладу</h3>
+                            <div class="calc-result-item">
+                                <span>В месяц:</span>
+                                <span id="mVal1"></span>
+                            </div>
+                            <div class="calc-result-item">
+                                <span>Всего выплат по вкладу:</span>
+                                <span id="tg1"></span>
+                            </div>
+                            <div class="calc-result-item">
+                                <span>Возврат вклада*:</span>
+                                <span id="b1"></span>
+                            </div>
+                            <div class="calc-result-item calc-total-box">
+                                <span>Чистая прибыль:</span>
+                                <span id="ft1" class="calc-total-label"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.78rem; margin-top: 1.2rem; color: var(--text-secondary); text-align: center;">
+                        * При необходимости возврата вклада инвестор может извлечь 100% суммы, выделенной на материал и 50% суммы, выделенной на 3D-принтер (в силу износа).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer-note">
+        Презентация для партнёра · CULTFORM · 2026
+    </footer>
+
+    <script>
+
+        // ── NEW CALCULATOR LOGIC (global functions for onclick handlers) ──
+        function changePrincipal(amount) {
+            const input = document.getElementById('principal');
+
+            let value = Number(input.value);
+
+            if (isNaN(value)) {
+                value = 500;
+            }
+
+            value += amount;
+
+            if (value < 500) {
+                value = 500;
+            }
+
+            input.value = value;
+
+            validateAndCalculate();
+        }
+
+        function changePeople(amount) {
+            const input = document.getElementById('peopleCount');
+
+            let value = Number(input.value);
+
+            if (isNaN(value)) {
+                value = 1;
+            }
+
+            value += amount;
+
+            if (value < 1) {
+                value = 1;
+            }
+
+            input.value = value;
+
+            validateAndCalculate();
+        }
+
+        function changeMonths(amount) {
+            const input = document.getElementById('months');
+
+            let value = Number(input.value);
+
+            if (isNaN(value)) {
+                value = 1;
+            }
+
+            value += amount;
+
+            if (value < 1) {
+                value = 1;
+            }
+
+            input.value = value;
+
+            validateAndCalculate();
+        }
+
+        function calculate() {
+            let P = parseFloat(document.getElementById('principal').value);
+            let peopleCount = parseInt(document.getElementById('peopleCount').value);
+            let N = parseInt(document.getElementById('months').value);
+
+            const compoundEnabled =
+                document.getElementById('compoundInterest').checked;
+
+            // validation
+            if (isNaN(P) || P < 500) P = 500;
+            if (isNaN(peopleCount) || peopleCount < 1) peopleCount = 1;
+            if (isNaN(N) || N < 1) N = 1;
+
+            // rates
+            const investorRate = 0.065; // 6.5% monthly
+            const agentRate = 0.005;    // 0.5% monthly
+
+            // warning
+            const warningEl = document.getElementById('compoundInterestWarning');
+
+            if (compoundEnabled && N <= 12) {
+                warningEl.innerText =
+                    'Сложный процент работает только для вкладов от 13 мес. и более';
+            } else {
+                warningEl.innerText = '';
+            }
+
+            // total invested amount
+            const totalPrincipal = P * peopleCount;
+
+            // formatting helper
+            const formatMoney = (value) =>
+                '$' + value.toLocaleString('ru-RU', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+            // ─────────────────────────────
+            // INVESTOR
+            // ─────────────────────────────
+
+            let investorBalance = totalPrincipal;
+            let investorTotalGains = 0;
+            let investorYearlyProfit = 0;
+
+            const firstInvestorMonth = totalPrincipal * investorRate;
+
+            for (let month = 1; month <= N; month++) {
+                const monthlyProfit = investorBalance * investorRate;
+
+                investorTotalGains += monthlyProfit;
+                investorYearlyProfit += monthlyProfit;
+
+                // compound yearly only
+                if (compoundEnabled && month % 12 === 0) {
+                    investorBalance += investorYearlyProfit;
+                    investorYearlyProfit = 0;
+                }
+            }
+
+            const investorBonus = (totalPrincipal / 500) * 350;
+
+            const investorTotal =
+                investorTotalGains + investorBonus;
+
+            // ─────────────────────────────
+            // AGENT
+            // ─────────────────────────────
+
+            let agentBalance = totalPrincipal;
+            let agentTotalGains = 0;
+            let agentYearlyProfit = 0;
+
+            for (let month = 1; month <= N; month++) {
+                const monthlyProfit = agentBalance * agentRate;
+
+                agentTotalGains += monthlyProfit;
+                agentYearlyProfit += monthlyProfit;
+
+                // compound yearly only
+                if (compoundEnabled && month % 12 === 0) {
+                    agentBalance += agentYearlyProfit;
+                    agentYearlyProfit = 0;
+                }
+            }
+
+            const agentTotal = agentTotalGains;
+
+            // monthly display
+            const agentMonthly = compoundEnabled
+                ? (agentTotal / N)
+                : (totalPrincipal * agentRate);
+
+            // ─────────────────────────────
+            // UI UPDATE
+            // ─────────────────────────────
+
+            // investor monthly row
+            const investorMonthlyRow =
+                document.getElementById('mVal1')
+                    .closest('.calc-result-item');
+
+            if (compoundEnabled) {
+                investorMonthlyRow.style.display = 'none';
+            } else {
+                investorMonthlyRow.style.display = 'flex';
+
+                document.getElementById('mVal1').innerText =
+                    formatMoney(firstInvestorMonth);
+            }
+
+            // investor values
+            document.getElementById('tg1').innerText =
+                formatMoney(investorTotalGains);
+
+            document.getElementById('b1').innerText =
+                formatMoney(investorBonus);
+
+            document.getElementById('ft1').innerText =
+                formatMoney(investorTotal);
+
+            // agent values
+            document.getElementById('mVal2').innerText =
+                formatMoney(agentMonthly);
+
+            document.getElementById('tg2').innerText =
+                formatMoney(agentTotalGains);
+
+            document.getElementById('ft2').innerText =
+                formatMoney(agentTotal);
+        }
+
+        function showError(input, errorElement, message) {
+            input.classList.add('calc-input-error');
+            errorElement.textContent = message;
+        }
+
+        function clearError(input, errorElement) {
+            input.classList.remove('calc-input-error');
+            errorElement.textContent = '';
+        }
+
+        function validateAndCalculate() {
+
+            const principalInput = document.getElementById('principal');
+            const peopleInput = document.getElementById('peopleCount');
+            const monthsInput = document.getElementById('months');
+
+            const principalError = document.getElementById('principalError');
+            const peopleError = document.getElementById('peopleError');
+            const monthsError = document.getElementById('monthsError');
+
+            let isValid = true;
+
+            // PRINCIPAL
+            const principal = Number(principalInput.value);
+
+            if (isNaN(principal)) {
+                showError(principalInput, principalError, 'Введите число');
+                isValid = false;
+            }
+            else if (principal % 500 !== 0) {
+                showError(principalInput, principalError, 'Сумма должна делиться на 500');
+                isValid = false;
+            }
+            else if (principal < 500) {
+                showError(principalInput, principalError, 'Минимум 500');
+                isValid = false;
+            }
+            else {
+                clearError(principalInput, principalError);
+            }
+
+            // PEOPLE
+            const people = Number(peopleInput.value);
+
+            if (isNaN(people)) {
+                showError(peopleInput, peopleError, 'Введите число');
+                isValid = false;
+            }
+            else if (people < 1) {
+                showError(peopleInput, peopleError, 'Минимум 1');
+                isValid = false;
+            }
+            else {
+                clearError(peopleInput, peopleError);
+            }
+
+            // MONTHS
+            const months = Number(monthsInput.value);
+
+            if (isNaN(months)) {
+                showError(monthsInput, monthsError, 'Введите число');
+                isValid = false;
+            }
+            else if (months < 1) {
+                showError(monthsInput, monthsError, 'Минимум 1');
+                isValid = false;
+            }
+            else {
+                clearError(monthsInput, monthsError);
+            }
+
+            // ONLY calculate if valid
+            if (isValid) {
+                calculate();
+            }
+        }
+
+        document.getElementById('principal')
+            .addEventListener('input', validateAndCalculate);
+
+        document.getElementById('peopleCount')
+            .addEventListener('input', validateAndCalculate);
+
+        document.getElementById('months')
+            .addEventListener('input', validateAndCalculate);
+
+        document.getElementById('compoundInterest').addEventListener('change', calculate);
+
+        calculate();
+
+        (function() {
+            // ── THEME TOGGLE ──────────────────────
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') body.classList.add('dark');
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            // ── ACTIVE NAV LINK ──────────────────
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = document.querySelectorAll('.section');
+            const observerOptions = { rootMargin: '-40px 0px -60% 0px', threshold: 0 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(a => a.classList.remove('active'));
+                        const matching = document.querySelector(
+                            `.nav-links a[href="#${entry.target.id}"]`);
+                        if (matching) matching.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(s => observer.observe(s));
+
+            // ── TOGGLE DETAILS ──────────────────
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.querySelector(btn.getAttribute('data-target'));
+                    if (target) {
+                        target.classList.toggle('open');
+                        btn.textContent = target.classList.contains('open') ?
+                            btn.textContent.replace('▸', '▾').replace('Развернуть', 'Свернуть') :
+                            btn.textContent.replace('▾', '▸').replace('Свернуть', 'Развернуть');
+                    }
+                });
+            });
+
+            // ── ANIMATE ON SCROLL ───────────────
+            const animObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('animate-in');
+                    }
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.card, .stat-card, .risk-card, .calculator-v2').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                animObserver.observe(el);
+            });
+            setTimeout(() => {
+                document.querySelectorAll('.card, .stat-card, .risk-card, .calculator-v2').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }
+                });
+            }, 100);
+        })();
+    </script>
+</body>
+</html>
